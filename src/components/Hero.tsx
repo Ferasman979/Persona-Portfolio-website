@@ -8,9 +8,9 @@ const Hero = () => {
         <section className={styles.hero} aria-labelledby="hero-title">
             <div className={styles.container}>
                 <div className={styles.content}>
-                    <p className={styles.eyebrow}>Feras Mahmood · AI Researcher | Data and AI Infra Engineering</p>
+                    <p className={styles.eyebrow}>Feras Mahmood · AI Researcher | Applied ML &amp; Client Engineering</p>
                     <h1 id="hero-title" className={styles.title}>
-                        I research, evaluate, and benchmark AI platforms to make sure they&apos;re ready for launch.
+                        I take data and AI systems from research to production, profiled, benchmarked, and shipped for clients.
                     </h1>
                     <p className={styles.summary}>
                         I have worked with Mitacs-funded healthcare, hardware, and educational startups to engineer data storage infrastructure and search engines.

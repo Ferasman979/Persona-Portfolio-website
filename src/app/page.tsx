@@ -12,9 +12,7 @@ import EndorsementCard from "@/components/EndorsementCard";
 import ExperienceCard from "@/components/ExperienceCard";
 import CertificationCard from "@/components/CertificationCard";
 import { PendingScroll } from "@/components/SectionLink";
-import SlideGallery from "@/components/SlideGallery";
 import ProjectsView from "@/components/ProjectsView";
-import { CognivisionAgentLoop, CognivisionArchitecture, CognivisionTracing } from "@/components/diagrams/CognivisionDiagrams";
 
 export default function Home() {
   const [showAllProjects, setShowAllProjects] = useState(false);
@@ -70,112 +68,12 @@ export default function Home() {
         </div>
       </div>
 
-      <Section id="projects" title="Top Projects">
+      <Section id="projects" title="Some Personal Projects (POCs)">
         <ProjectsView
           className={styles.projectGrid}
           activeClassName={styles.projectGridOpen}
           labelClassName={styles.otherProjectsLabel}
         >
-          <ProjectCard
-            title="CogniVision"
-            summary={
-              <p>
-                Voice-driven clinical platform for optometrists. Clinicians dictate during an evaluation and an{' '}
-                <strong>AI agent</strong> fills in the forms, pausing for the clinician to approve every change before
-                it reaches the patient&apos;s chart.
-              </p>
-            }
-            media={<CognivisionAgentLoop />}
-            details={
-              <>
-                <CognivisionArchitecture />
-                <CognivisionTracing />
-              </>
-            }
-            extraLinks={[
-              { label: "CogniVision", href: "https://www.brain-vision.org/cogniviision-faq/" },
-              { label: "Oakville Centre for Vision", href: "https://oakvillecentreforvision.com/" },
-            ]}
-            technologies={[
-              "React", "TypeScript", "Node.js", "Python", "LangGraph", "Amazon Bedrock", "Amazon Transcribe",
-              "PostgreSQL", "AWS Fargate", "Terraform", "Langfuse"
-            ]}
-            features={[
-              {
-                title: "Agentic Features",
-                items: [
-                  <span key="1"><strong>Voice to form:</strong> dictation is transcribed live and stays editable before the agent sees it.</span>,
-                  <span key="2"><strong>Structured extraction:</strong> the agent maps speech to each form&apos;s fields and proposes only what changed.</span>,
-                  <span key="3"><strong>Human in the loop:</strong> the agent pauses for clinician approval; nothing is saved without sign-off.</span>,
-                  <span key="4"><strong>Duplicate check:</strong> flags a likely existing patient before a new record is created.</span>,
-                  <span key="5"><strong>Learns from rejections:</strong> rejected suggestions tune the agent&apos;s instructions, and each change must pass an evaluation gate before it goes live.</span>,
-                  <span key="6"><strong>Private by design:</strong> patient details are redacted from AI traces.</span>
-                ]
-              },
-              {
-                title: "Observability: Langfuse Tracing & PII Redaction",
-                items: [
-                  <span key="1"><strong>One trace per voice turn:</strong> grouped by conversation, and tagged with the form being filled and whether the turn was an extraction or a clinician review.</span>,
-                  <span key="2"><strong>No patient identifiers as IDs:</strong> the trace&apos;s user is a salted hash of the patient id, and it is left out entirely if no salt is configured, so it fails safe.</span>,
-                  <span key="3"><strong>Three-layer redaction before data leaves the service:</strong> rules by field name (name, phone, DOB, health card, address), pattern matching (emails, phones, health cards, postal codes), and NLP entity detection for names and places in free text.</span>,
-                  <span key="4"><strong>Fails closed:</strong> if redaction errors, the payload is replaced with <code>[REDACTED]</code> rather than sent as-is. If the NLP layer is unavailable, pattern matching still applies.</span>,
-                  <span key="5"><strong>Scores on every turn:</strong> latency, a first-token proxy, schema compliance, the clinician&apos;s approve or reject decision, and how long the review took.</span>,
-                  <span key="6"><strong>Prompt versioning and gates:</strong> extraction prompts live in Langfuse, and a new version only goes live after passing the golden-set evaluation.</span>,
-                  <span key="7"><strong>Tested:</strong> a redaction regression suite of 43 cases built on fabricated identities, never real patient data.</span>,
-                  <span key="8"><strong>Observability copy only:</strong> the application database keeps the real values; only what is sent to tracing is masked.</span>
-                ]
-              },
-              {
-                title: "Problems It Solves for Optometrists",
-                items: [
-                  "Less typing during and after evaluations, so more time with the patient.",
-                  "Medical history and evaluation results in one place, with a full audit trail of every change.",
-                  "Flags missing required tests for a service code before a visit is billed.",
-                  "Tracks insurance, charges and payments per patient.",
-                  "Role-based access for admins, billing staff, clinicians and team members."
-                ]
-              },
-              {
-                title: "Clinic & Community",
-                items: [
-                  "Work done with the Centre for Applied AI (CAAI), Sheridan College.",
-                  <span key="oakville">
-                    Built for optometrists at{' '}
-                    <a
-                      href="https://oakvillecentreforvision.com/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.cardLink}
-                    >
-                      Oakville Centre for Vision ↗
-                    </a>
-                  </span>,
-                  <span key="faq">
-                    Learn more about the platform:{' '}
-                    <a
-                      href="https://www.brain-vision.org/cogniviision-faq/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.cardLink}
-                    >
-                      CogniVision FAQ ↗
-                    </a>
-                  </span>,
-                  <span key="ig">
-                    Follow CogniVision on Instagram:{' '}
-                    <a
-                      href="https://www.instagram.com/cogniviision/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.cardLink}
-                    >
-                      @cogniviision ↗
-                    </a>
-                  </span>
-                ]
-              }
-            ]}
-          />
           <ProjectCard
             title="OptiMulti-Video"
             status="Completed"
@@ -215,76 +113,6 @@ export default function Home() {
                   <span key="1"><strong>Custom CUDA Kernel:</strong> Fused &quot;Normalize &amp; Project&quot; for low latency.</span>,
                   <span key="2"><strong>Distributed Training:</strong> FSDP implementation for multi-GPU setups.</span>,
                   <span key="3"><strong>Multimodal Fusion:</strong> Video-Text Transformer architecture.</span>
-                ]
-              }
-            ]}
-          />
-          <ProjectCard
-            title="OFC Data Platform"
-            summary={
-              <p>
-                Data platform for a futsal player-development program: wearable heel-sensor data from{' '}
-                <strong>1,790 players</strong> across <strong>2,980 sessions</strong>, stored privately on an on-prem{' '}
-                <strong>NVIDIA DGX Station</strong>, with a vision-AI pipeline that reads matches straight from camera
-                footage.
-              </p>
-            }
-            details={
-              <SlideGallery
-                slides={[
-                  {
-                    src: "/images/ofc/ofc-platform-overview.webp",
-                    alt: "OFC Data Platform overview: futsal at a glance, what the TROPS sensors have captured, the limits of heel sensors, and the web platform.",
-                    caption: "Sport, sensors and web platform",
-                  },
-                  {
-                    src: "/images/ofc/ofc-data-encryption.webp",
-                    alt: "Data encryption flow: names are tokenized in the reviewer's browser, the name list is encrypted, and only codes and scores reach the database on the DGX Station.",
-                    caption: "Keeping player identities private",
-                  },
-                  {
-                    src: "/images/ofc/ofc-vision-ai.webp",
-                    alt: "Vision AI results on unseen footage, with the 2D top-down radar and 3D billboard views of a futsal match.",
-                    caption: "Vision AI: reading a futsal match",
-                  },
-                ]}
-              />
-            }
-            technologies={[
-              "Next.js", "TypeScript", "Python", "PostgreSQL", "Docker Compose", "NVIDIA DGX Station", "Pyodide",
-              "Terraform", "AWS CloudFront", "Computer Vision"
-            ]}
-            features={[
-              {
-                title: "The Data",
-                items: [
-                  "~35K player appearances over 10 terms (Fall 2023 – Summer 2026).",
-                  "28 metrics per reading: an overall rating, 6 skill scores and 21 raw measurements such as distance, sprints and touches.",
-                  "A web platform shows clients and coaches progress session by session."
-                ]
-              },
-              {
-                title: "Privacy by Design",
-                items: [
-                  "Names, birth dates and IDs become random tokens before data leaves the reviewer's browser.",
-                  "The code-to-name list is locked with AES-256; each approved reviewer gets their own RSA-sealed key.",
-                  "The database on the DGX only ever sees tokens and scores, and a leak guard blocks names in uploads."
-                ]
-              },
-              {
-                title: "On-Prem Platform",
-                items: [
-                  "The web app, PostgreSQL and data pipelines run in Docker on the DGX Station, not in the cloud.",
-                  "Reviewers build rosters in their own browser (Python via Pyodide), so name-bearing files never reach the server.",
-                  "Users reach it through an outbound-only tunnel behind CloudFront (Terraform-managed), so the DGX opens no inbound ports."
-                ]
-              },
-              {
-                title: "Vision AI",
-                items: [
-                  "Detector fine-tuned on a single 23-minute session with automatically generated labels, in ~36 minutes in-house.",
-                  "On unseen footage: 33% less player-count flicker, 17% fewer ID switches and the ball found 25% more often.",
-                  "Maps players to the court to within ~1 ft, as a 2D top-down radar and a 3D replayable view."
                 ]
               }
             ]}
