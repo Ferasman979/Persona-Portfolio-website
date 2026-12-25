@@ -13,7 +13,7 @@ const Hero = () => {
                         I take data and AI systems from research to production, profiled, benchmarked, and shipped for clients.
                     </h1>
                     <p className={styles.summary}>
-                        I have worked with Mitacs-funded healthcare, hardware, and educational startups to engineer data storage infrastructure and search engines.
+                        I have worked with startups, including ARD- and Mitacs-funded healthcare, hardware, and educational ventures, to engineer data storage infrastructure and search engines.
                     </p>
                     <div className={styles.actions}>
                         <SectionLink id="projects" className={styles.primaryAction}>
