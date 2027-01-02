@@ -8,7 +8,7 @@ const Hero = () => {
         <section className={styles.hero} aria-labelledby="hero-title">
             <div className={styles.container}>
                 <div className={styles.content}>
-                    <p className={styles.eyebrow}>Feras Mahmood · AI Researcher | Applied ML &amp; Client Engineering</p>
+                    <p className={styles.eyebrow}>Feras Mahmood · AI Engineer | Applied ML &amp; Client Engineering</p>
                     <h1 id="hero-title" className={styles.title}>
                         I take data and AI systems from research to production, profiled, benchmarked, and shipped for clients.
                     </h1>
